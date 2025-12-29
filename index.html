@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento Diamante | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">💎</div>
+                <div class="logo-text">
+                    <span class="logo-primary">DIAMANTE</span>
+                    <span class="logo-secondary">Atendimento</span>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-title">PRINCIPAL</div>
+                <a href="#" class="nav-item active" data-section="scripts">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Scripts de Atendimento</span>
+                </a>
+                <a href="#" class="nav-item" data-section="chat">
+                    <i class="fas fa-comments"></i>
+                    <span>Assistente IA</span>
+                    <span class="nav-badge">NOVO</span>
+                </a>
+                <a href="#" class="nav-item" data-section="stats">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Estatísticas</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">FERRAMENTAS</div>
+                <a href="#" class="nav-item" data-section="pause">
+                    <i class="fas fa-clock"></i>
+                    <span>Gerenciar Pausas</span>
+                </a>
+                <a href="#" class="nav-item" data-section="favorites">
+                    <i class="fas fa-star"></i>
+                    <span>Favoritos</span>
+                </a>
+                <a href="#" class="nav-item" data-section="history">
+                    <i class="fas fa-history"></i>
+                    <span>Histórico</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">CONFIGURAÇÕES</div>
+                <a href="#" class="nav-item" data-section="themes">
+                    <i class="fas fa-palette"></i>
+                    <span>Temas</span>
+                </a>
+                <a href="#" class="nav-item" data-section="team">
+                    <i class="fas fa-users"></i>
+                    <span>Equipe</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Operador</div>
+                    <div class="user-role">Equipe Girassol</div>
+                </div>
+                <button class="user-menu">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar scripts, atendimentos...">
+                <div class="search-history" id="searchHistoryDropdown"></div>
+            </div>
+
+            <div class="top-bar-actions">
+<button class="action-btn" id="notificationBtn" title="Notificações">
+    <i class="fas fa-bell"></i>
+    <span class="notification-count" style="display: none;">0</span>
+</button>
+                <button class="action-btn" id="quickAddBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Novo Script</span>
+                </button>
+                <div class="status-indicator">
+                    <div class="status-dot online"></div>
+                    <span>Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <section class="content-section active" id="scriptsSection">
+            <div class="section-header">
+                <h1>Scripts de Atendimento</h1>
+                <div class="section-actions">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">Todos</button>
+                        <button class="filter-tab" data-filter="frequent">Frequentes</button>
+                        <button class="filter-tab" data-filter="favorites">Favoritos</button>
+                        <button class="filter-tab" data-filter="custom">Personalizados</button>
+                    </div>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scripts-grid" id="scriptsContainer">
+                <!-- Scripts will be populated here -->
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section class="content-section" id="chatSection">
+            <div class="section-header">
+                <h1>Assistente IA</h1>
+                <div class="chat-info">
+                    <div class="ai-status">
+                        <div class="status-dot active"></div>
+                        <span>Kant está online</span>
+                    </div>
+                    <button class="btn-outline" id="clearChatBtn">
+                        <i class="fas fa-trash"></i>
+                        Limpar Conversa
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-welcome">
+                        <div class="welcome-icon">💎</div>
+                        <h2>Olá, eu sou o Kant!</h2>
+                        <p>Seu assistente de IA para atendimento Diamante. Como posso ajudar você hoje?</p>
+                        <div class="quick-questions">
+                            <button class="quick-question" data-question="Sugira um script para cancelamento">
+                                <i class="fas fa-ban"></i>
+                                Cancelamento
+                            </button>
+                            <button class="quick-question" data-question="Como lidar com cliente insatisfeito">
+                                <i class="fas fa-user-frown"></i>
+                                Cliente Insatisfeito
+                            </button>
+                            <button class="quick-question" data-question="Modelo de protocolo">
+                                <i class="fas fa-file-contract"></i>
+                                Protocolo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="chatInput" 
+                            placeholder="Digite sua mensagem para Kant... (Shift+Enter para nova linha)"
+                            rows="1"
+                        ></textarea>
+                        <button class="btn-primary" id="sendMessageBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-actions">
+                        <div class="suggestions">
+                            <span>Sugestões:</span>
+                            <button class="suggestion-btn" data-text="Ajuste este texto para ficar mais profissional">Ajuste de texto</button>
+                            <button class="suggestion-btn" data-text="Traduza para inglês">Tradução</button>
+                            <button class="suggestion-btn" data-text="Resuma este atendimento">Resumir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pause Section -->
+        <section class="content-section" id="pauseSection">
+            <div class="section-header">
+                <h1>Gerenciar Pausas</h1>
+            </div>
+            
+            <div class="pause-container">
+                <div class="pause-card">
+                    <h3><i class="fas fa-clock"></i> Minhas Pausas Programadas</h3>
+                    <div class="time-input-group">
+                        <input type="time" id="pauseTimeInput">
+                        <button class="btn-primary" id="addPauseBtn">
+                            <i class="fas fa-plus"></i> Adicionar Pausa
+                        </button>
+                    </div>
+                    
+                    <div class="pauses-list" id="pausesList">
+                        <!-- Pauses will be listed here -->
+                    </div>
+                    
+                    <div class="pause-settings">
+                        <h4><i class="fas fa-bell"></i> Configurações de Notificação</h4>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="enableNotifications" checked>
+                                Notificar 5 minutos antes da pausa
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="enableSound">
+                                Tocar som na notificação
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pause-card">
+                    <h3><i class="fas fa-chart-bar"></i> Estatísticas de Pausas</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="todayPauses">0</div>
+                            <div class="stat-label">Pausas Hoje</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalPauses">0</div>
+                            <div class="stat-label">Total Programadas</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="nextPause">--:--</div>
+                            <div class="stat-label">Próxima Pausa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section class="content-section" id="favoritesSection">
+            <div class="section-header">
+                <h1><i class="fas fa-star"></i> Scripts Favoritos</h1>
+            </div>
+            <div class="scripts-grid" id="favoritesContainer">
+                <!-- Favorites will be populated here -->
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="content-section" id="historySection">
+            <div class="section-header">
+                <h1><i class="fas fa-history"></i> Histórico de Uso</h1>
+                <button class="btn-outline" id="clearHistoryBtn">
+                    <i class="fas fa-trash"></i> Limpar Histórico
+                </button>
+            </div>
+            <div class="history-container" id="historyContainer">
+                <!-- History will be populated here -->
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="content-section" id="statsSection">
+            <div class="section-header">
+                <h1><i class="fas fa-chart-line"></i> Estatísticas</h1>
+            </div>
+            <div class="stats-container">
+                <div class="stats-grid-large">
+                    <div class="stat-card large">
+                        <h3><i class="fas fa-file-alt"></i> Uso de Scripts</h3>
+                        <div class="stat-chart">
+                            <canvas id="usageChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3><i class="fas fa-star"></i> Top Favoritos</h3>
+                        <div class="top-list" id="topFavoritesList">
+                            <!-- Top favorites will be listed here -->
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3><i class="fas fa-chart-bar"></i> Métricas Gerais</h3>
+                        <div class="metrics-grid" id="metricsGrid">
+                            <!-- Metrics will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Themes Section -->
+        <section class="content-section" id="themesSection">
+            <div class="section-header">
+                <h1><i class="fas fa-palette"></i> Temas</h1>
+            </div>
+            <div class="themes-container">
+                <div class="themes-grid">
+                    <div class="theme-card active" data-theme="diamante">
+                        <div class="theme-preview diamante-theme">
+                            <div class="theme-header"></div>
+                            <div class="theme-content"></div>
+                            <div class="theme-sidebar"></div>
+                        </div>
+                        <div class="theme-info">
+                            <h3>Tema Diamante</h3>
+                            <p>Escuro profissional</p>
+                            <button class="btn-outline apply-theme-btn" data-theme="diamante">
+                                <i class="fas fa-check"></i> Ativo
+                            </button>
+                        </div>
+                    </div>
+                    <div class="theme-card" data-theme="girassol">
+                        <div class="theme-preview girassol-theme">
+                            <div class="theme-header"></div>
+                            <div class="theme-content"></div>
+                            <div class="theme-sidebar"></div>
+                        </div>
+                        <div class="theme-info">
+                            <h3>Tema Girassol</h3>
+                            <p>Claro e energético</p>
+                            <button class="btn-outline apply-theme-btn" data-theme="girassol">
+                                Aplicar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="theme-card" data-theme="querubim">
+                        <div class="theme-preview querubim-theme">
+                            <div class="theme-header"></div>
+                            <div class="theme-content"></div>
+                            <div class="theme-sidebar"></div>
+                        </div>
+                        <div class="theme-info">
+                            <h3>Tema Querubim</h3>
+                            <p>Suave e acolhedor</p>
+                            <button class="btn-outline apply-theme-btn" data-theme="querubim">
+                                Aplicar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="content-section" id="teamSection">
+            <div class="section-header">
+                <h1><i class="fas fa-users"></i> Equipe Girassol</h1>
+            </div>
+            <div class="team-container">
+                <div class="team-card">
+                    <div class="team-header">
+                        <h3><i class="fas fa-crown"></i> Supervisão</h3>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Maria Alice</div>
+                            <div class="member-role">Supervisora</div>
+                            <div class="member-status online">Online</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-header">
+                        <h3><i class="fas fa-code"></i> Desenvolvimento</h3>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Albert Dias</div>
+                            <div class="member-role">Desenvolvedor</div>
+                            <div class="member-status online">Online</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card large">
+                    <div class="team-header">
+                        <h3><i class="fas fa-chart-line"></i> Estatísticas da Equipe</h3>
+                    </div>
+                    <div class="team-stats">
+                        <div class="team-stat">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Scripts Usados Hoje</div>
+                        </div>
+                        <div class="team-stat">
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">Satisfação</div>
+                        </div>
+                        <div class="team-stat">
+                            <div class="stat-value">15</div>
+                            <div class="stat-label">Atendimentos em Andamento</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="scriptModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Novo Script</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="scriptTitle">Título do Script</label>
+                    <input type="text" id="scriptTitle" placeholder="Ex: Cancelamento de Pedido">
+                </div>
+                <div class="form-group">
+                    <label for="scriptCategory">Categoria</label>
+                    <select id="scriptCategory">
+                        <option value="geral">Geral</option>
+                        <option value="cancelamento">Cancelamento</option>
+                        <option value="protocolo">Protocolo</option>
+                        <option value="dados">Dados</option>
+                        <option value="problemas">Problemas</option>
+                        <option value="informacao">Informação</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="scriptContent">Conteúdo</label>
+                    <div class="content-editor">
+                        <textarea id="scriptContent" placeholder="Digite o conteúdo do script..." rows="8"></textarea>
+                        <div class="editor-toolbar">
+                            <button type="button" data-format="bold" title="Negrito"><i class="fas fa-bold"></i></button>
+                            <button type="button" data-format="italic" title="Itálico"><i class="fas fa-italic"></i></button>
+                            <button type="button" data-format="list" title="Lista"><i class="fas fa-list"></i></button>
+                            <button type="button" data-format="emoji" title="Emoji"><i class="fas fa-smile"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tags (opcional)</label>
+                    <div class="tags-input" id="tagsContainer">
+                        <input type="text" id="tagInput" placeholder="Adicionar tag (Enter para adicionar)">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelScriptBtn">Cancelar</button>
+                <button class="btn-primary" id="saveScriptBtn">Salvar Script</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <button class="quick-action" id="quickCopyBtn" title="Copiar rápido">
+            <i class="fas fa-copy"></i>
+        </button>
+        <button class="quick-action" id="quickNoteBtn" title="Anotação rápida">
+            <i class="fas fa-sticky-note"></i>
+        </button>
+        <button class="quick-action" id="quickChatBtn" title="Assistente IA">
+            <i class="fas fa-robot"></i>
+        </button>
+        <button class="quick-action" id="quickStatsBtn" title="Estatísticas">
+            <i class="fas fa-chart-bar"></i>
+        </button>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Pause Notification -->
+    <div class="pause-notification" id="pauseNotification">
+        <div class="notification-content">
+            <div class="notification-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="notification-text">
+                <h3>⏰ Hora da Pausa!</h3>
+                <p>Sua pausa programada começará em 5 minutos</p>
+            </div>
+            <button class="notification-close" id="closePauseNotification">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>
